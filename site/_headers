@@ -4,6 +4,8 @@
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
   Strict-Transport-Security: max-age=31536000
   Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://valley.prismaiconsultants.com; base-uri 'none'; form-action 'none'; frame-ancestors *
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
 /tiles/*
+  ! Cache-Control
   Access-Control-Allow-Origin: *
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800
