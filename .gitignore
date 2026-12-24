@@ -1,0 +1,8 @@
+node_modules/
+.venv/
+.cache/
+__pycache__/
+.env*
+.DS_Store
+site/tiles/*.lvb
+site/app.js*

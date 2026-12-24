@@ -1,0 +1,64 @@
+{
+ "id": "eighth-street-bridge",
+ "name": "Eighth Street Bridge (Albertus L. Meyers Bridge)",
+ "longitude": -75.4712584,
+ "latitude": 40.5967347,
+ "height_basis": "measured",
+ "model": "model.glb",
+ "sources": [
+  {
+   "part": "Deck height, centreline, width, rails, lamp positions, south pier positions",
+   "reference": "USGS 3DEP lidar PA_AllentownOrthoLidar_D24",
+   "date": "2024-01-01",
+   "attribution": "U.S. Geological Survey",
+   "rights": "Public domain"
+  },
+  {
+   "part": "Ends of the road line and stable ID, way 96567354",
+   "reference": "OpenStreetMap",
+   "date": "2026-12-22",
+   "attribution": "OpenStreetMap contributors",
+   "rights": "ODbL 1.0"
+  },
+  {
+   "part": "Arch form, twin ribs, arcade, pier shape",
+   "reference": "HAER PA,39-ALLEN,8-1, Library of Congress",
+   "date": "1997-01-01",
+   "attribution": "Historic American Engineering Record",
+   "rights": "Public domain, viewed as reference, photograph not redistributed"
+  },
+  {
+   "part": "Arch form and concrete colour",
+   "reference": "File:2007 - South Eighth Street Viaduct.jpg, Wikimedia Commons",
+   "date": "2007-01-01",
+   "attribution": "Uploader on Wikimedia Commons",
+   "rights": "Public domain, viewed as reference, photograph not redistributed"
+  },
+  {
+   "part": "Present condition",
+   "reference": "2019 South Side - Eighth Street Bridge, Wikimedia Commons",
+   "date": "2019-04-06",
+   "attribution": "Atwngirl",
+   "rights": "CC BY-SA 4.0, viewed as reference, photograph not redistributed"
+  }
+ ],
+ "alignment": [
+  {
+   "point": "Centreline, north third, stations 50 to 200 m",
+   "offset_m": 0.11
+  },
+  {
+   "point": "Centreline, middle third, stations 200 to 350 m",
+   "offset_m": 0.04
+  },
+  {
+   "point": "Centreline, south third, stations 350 to 535 m",
+   "offset_m": 0.01
+  },
+  {
+   "point": "Lamp posts over the main piers, largest offset along the deck",
+   "offset_m": 0.46
+  }
+ ],
+ "notes": "Offsets are horizontal and use the same 2024 lidar the model was fitted to. Against 2019 lidar, not used here, the deck differs by -0.01 m median. Ground beside the piers differs from 2024 ground returns by 0.01 m north, 0.01 m in the valley and 0.0 m south. Arch rise, rib and pier thickness, arcade spacing, north approach piers and the last 52 m at the south end are inferred. Days in the 2024, 1997 and 2007 dates are placeholders."
+}

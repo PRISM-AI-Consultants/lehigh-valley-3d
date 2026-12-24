@@ -1,0 +1,16 @@
+{
+  "id": "",
+  "name": "",
+  "longitude": null,
+  "latitude": null,
+  "height_basis": "",
+  "model": "model.glb",
+  "sources": [
+    {"part": "", "reference": "", "date": "", "attribution": "", "rights": ""}
+  ],
+  "alignment": [
+    {"point": "", "offset_m": null},
+    {"point": "", "offset_m": null}
+  ],
+  "notes": ""
+}

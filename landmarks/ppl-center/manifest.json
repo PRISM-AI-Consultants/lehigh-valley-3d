@@ -1,0 +1,49 @@
+{
+ "id": "ppl-center",
+ "name": "PPL Center",
+ "longitude": -75.472879,
+ "latitude": 40.6026147,
+ "height_basis": "measured",
+ "model": "model.glb",
+ "sources": [
+  {
+   "part": "Roofline and massing heights",
+   "reference": "USGS 3DEP lidar PA_AllentownOrthoLidar_D24",
+   "date": "2024-01-01",
+   "attribution": "U.S. Geological Survey",
+   "rights": "Public domain"
+  },
+  {
+   "part": "Footprint",
+   "reference": "OpenStreetMap",
+   "date": "2026-12-22",
+   "attribution": "OpenStreetMap contributors",
+   "rights": "ODbL 1.0"
+  },
+  {
+   "part": "Canopy, doors, mullions",
+   "reference": "File:2018 - PPL Center - Allentown PA.jpg, Wikimedia Commons",
+   "date": "2018-01-01",
+   "attribution": "Atwngirl",
+   "rights": "CC BY-SA 4.0, viewed as reference, photograph not redistributed"
+  },
+  {
+   "part": "Glazing and entry bays",
+   "reference": "PPL Center photographs of 19 February 2023, Wikimedia Commons",
+   "date": "2023-02-19",
+   "attribution": "Andrew nyr",
+   "rights": "CC BY-SA 4.0, viewed as reference, photograph not redistributed"
+  }
+ ],
+ "alignment": [
+  {
+   "point": "Whole roof above 10 m, outline fit",
+   "offset_m": 0.5
+  },
+  {
+   "point": "Upper volumes above 22 m, outline fit",
+   "offset_m": 0.0
+  }
+ ],
+ "notes": "Roof, canopy and setback heights measured. Door count, mullion spacing and interior are inferred from dated photographs. No logos, names or display content. The 2018 photograph's day is a placeholder. Lidar survey year is 2024; the day in the date field is a placeholder."
+}

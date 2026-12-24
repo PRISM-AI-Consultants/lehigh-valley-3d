@@ -1,0 +1,20 @@
+name: Send in a block
+description: Put your block on the public map
+title: "New block: "
+labels: [block]
+body:
+  - type: input
+    id: code
+    attributes: {label: "Block code", description: "Filled in for you when you press Send on GitHub. A full link works too."}
+    validations: {required: true}
+  - type: textarea
+    id: why
+    attributes: {label: "What's the idea?"}
+  - type: checkboxes
+    id: ok
+    attributes:
+      label: Before you send it
+      options:
+        - {label: "It has no full names, home addresses or other private details.", required: true}
+        - {label: "I made it and agree to share it under the Open Database License.", required: true}
+        - {label: "I'm 13 or older, or a parent or teacher is sending this for me.", required: true}

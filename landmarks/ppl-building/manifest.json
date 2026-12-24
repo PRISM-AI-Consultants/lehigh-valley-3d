@@ -1,0 +1,42 @@
+{
+ "id": "ppl-building",
+ "name": "PPL Building",
+ "longitude": -75.4758552,
+ "latitude": 40.6013998,
+ "height_basis": "measured",
+ "model": "model.glb",
+ "sources": [
+  {
+   "part": "Roofline and massing heights",
+   "reference": "USGS 3DEP lidar PA_AllentownOrthoLidar_D24",
+   "date": "2024-01-01",
+   "attribution": "U.S. Geological Survey",
+   "rights": "Public domain"
+  },
+  {
+   "part": "Footprint",
+   "reference": "OpenStreetMap",
+   "date": "2026-12-22",
+   "attribution": "OpenStreetMap contributors",
+   "rights": "ODbL 1.0"
+  },
+  {
+   "part": "Facade colour and window rhythm",
+   "reference": "File:2018 - 900 Block Hamilton Looking East - Allentown PA.jpg, Wikimedia Commons",
+   "date": "2018-01-01",
+   "attribution": "Atwngirl",
+   "rights": "CC BY-SA 4.0, viewed as reference, photograph not redistributed"
+  }
+ ],
+ "alignment": [
+  {
+   "point": "Shaft above 60 m, outline fit",
+   "offset_m": 0.5
+  },
+  {
+   "point": "Stepped crown above 85 m, outline fit",
+   "offset_m": 0.5
+  }
+ ],
+ "notes": "Heights measured. Window counts and stone colour are inferred from a dated photograph. Photograph is dated 2018 only; its day is a placeholder. Lidar survey year is 2024; the day in the date field is a placeholder."
+}
