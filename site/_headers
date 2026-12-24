@@ -9,3 +9,18 @@
   ! Cache-Control
   Access-Control-Allow-Origin: *
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/app.js
+  ! Cache-Control
+  Cache-Control: public, max-age=0, must-revalidate
+/places.json
+  ! Cache-Control
+  Cache-Control: public, max-age=0, must-revalidate
+/blocks.json
+  ! Cache-Control
+  Cache-Control: public, max-age=0, must-revalidate
+/style.css
+  ! Cache-Control
+  Cache-Control: public, max-age=0, must-revalidate
+/third-party.txt
+  ! Cache-Control
+  Cache-Control: public, max-age=0, must-revalidate
