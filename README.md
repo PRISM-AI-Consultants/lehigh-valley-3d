@@ -34,6 +34,7 @@ Open http://localhost:4180. The map data isn't in this repository. It streams fr
 | `src/pieces.js`, `src/blockformat.js` | The pieces people can place, and the rules every block must pass |
 | `src/names.js`, `src/walls.js` | Names on the map, and the walls that stop walkers |
 | `src/es.js`, `tools/es_pages.mjs` | Spanish wording |
+| `ai-page/`, `site/ai/` | [How the Valley uses AI](https://valley.prismaiconsultants.com/ai/): five projects, with prompts to copy for your town |
 | `blocks/` | Blocks on the public map, one small file each |
 | `landmarks/` | Modelled landmarks with their sources |
 | `pipeline/` | How the map was made from public data |

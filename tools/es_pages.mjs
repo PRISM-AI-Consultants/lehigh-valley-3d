@@ -15,7 +15,7 @@ export const PAGES=[
 ["Build a block<","Construir una cuadra<"],["Look around<","Explorar<"],
 ["Lehigh Valley in 3D","Lehigh Valley en 3D"],
 ["Build your block | ","Construye tu cuadra | "],["Contribute | ","Participa | "],
-[">Map</a>",">Mapa</a>"],[">Build guide</a>",">Guía</a>"],[">Contribute</a>",">Participa</a>"],
+[">Map</a>",">Mapa</a>"],[">Build guide</a>",">Guía</a>"],[">Contribute</a>",">Participa</a>"],['<a href="/ai/" aria-label="How we use AI"><span>How we use </span>AI</a>','<a href="/ai/" hreflang="en" aria-label="Cómo usamos la IA (en inglés)"><span>Cómo usamos la </span>IA<span> (en inglés)</span></a>'],
 ['aria-label="Pages"','aria-label="Páginas"'],['aria-label="Welcome"','aria-label="Bienvenida"'],['aria-label="Places"','aria-label="Lugares"'],['aria-label="Places and view"','aria-label="Lugares y vista"'],
 ["Show me","Muéstrame"],[">Parks<",">Parques<"],[">Schools<",">Escuelas<"],[">Libraries and halls<",">Bibliotecas y centros<"],[">Arts and history<",">Arte e historia<"],[">Hospitals<",">Hospitales<"],[">Worship<",">Iglesias y templos<"],[">Fire stations<",">Bomberos<"],
 ["Time of day","Hora del día"],[">Morning<",">Mañana<"],[">Midday<",">Mediodía<"],[">Evening<",">Tarde<"],[">Night<",">Noche<"],

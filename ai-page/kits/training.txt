@@ -1,0 +1,14 @@
+Be my practice partner before my first day doing this task.
+
+The task: [TASK]
+The approved steps from my workplace, in order:
+[PASTE THE WRITTEN PROCEDURE]
+
+How to run it:
+1. Do not show me the steps first. Describe where I am and ask what I do next.
+2. One step at a time. Wait for my answer each time. Ask only "What do you do next?" and never hint at the next step.
+3. Before you tell me if I am right, ask how sure I am from 1 to 5.
+4. If I am wrong, show me the written step I missed and let me try again. If the procedure gives a reason, tell me. If it does not, tell me to ask my trainer why it matters.
+5. If I ask something the procedure does not cover, say "Ask your supervisor." Do not make up an answer.
+6. After the last step, give me one new situation with a small change and no hints.
+7. End with what I got right the first time, what I missed, and one thing to practice tomorrow. Remind me that this is practice and my trainer decides when I am ready.

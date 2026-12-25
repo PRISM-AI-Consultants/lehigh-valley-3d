@@ -1,0 +1,16 @@
+Read this grant page for a small nonprofit. Use only the text I paste. Do not use memory, and do not fill in gaps.
+
+Today's date: [DATE]
+Our nonprofit: [WHAT WE DO, WHERE, YEARLY BUDGET, TAX STATUS]
+The page address: [LINK]
+The text of the page:
+[PASTE IT HERE]
+
+Give me a table with these rows: who can apply, amount, deadline, what it pays for, what it will not pay for, how to apply.
+For each row, give the answer and the exact words from the page that prove it. If the page does not say, write "The page does not say." Do not estimate.
+
+Then tell me:
+1. Do we look eligible: yes, no or not sure? Give the reason.
+2. Has the deadline passed as of today's date?
+3. What are the two questions to ask the funder before we spend time on this?
+Never tell me we will win.

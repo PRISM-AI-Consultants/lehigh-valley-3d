@@ -1,0 +1,15 @@
+Turn one real work skill into a short browser game.
+
+The job: [JOB]
+The one skill to practice: [WHAT A GOOD WORKER NOTICES OR DECIDES]
+Three right calls and why: [LIST THEM]
+Three common mistakes and what each one causes: [LIST THEM]
+
+Rules:
+1. Make one HTML file that runs with no internet, no account and no tracking.
+2. Give six to eight quick situations with three choices each. No countdown, so slow readers can play. Work with touch, mouse and keyboard.
+3. When a choice is wrong, show what went wrong and why, right then.
+4. If a situation is unsafe, the best choice is always to stop or make it safe. Going faster never beats going safely.
+5. End with one new situation the player has not seen, with no hints, to check that the skill carried over.
+6. Never use color as the only clue.
+7. Build the situations from the facts I gave you. After the file, list any situation you made up yourself, and list anything a worker who does this job should check before anyone plays it.

@@ -1,0 +1,14 @@
+Build me a free map of my town as one web page file.
+
+My town: [TOWN, STATE OR COUNTRY]
+What the map is for: [WHO IT HELPS AND HOW]
+My places, one per line, as name | latitude | longitude | one true sentence:
+[PASTE YOUR LIST]
+
+Rules:
+1. Use only the places and facts I gave you. Never guess a location. If a line has no latitude and longitude, leave it off the map and list it under "Still needs a location" on the page.
+2. Make one HTML file I can save and open. Use Leaflet with OpenStreetMap tiles, and keep the OpenStreetMap credit on the map.
+3. Below the map, show the same places as a plain list, so people can read them if the map does not load.
+4. Make it work on a phone. Use large text and strong contrast.
+5. Fit the map to my places when it opens.
+6. After the file, tell me how to save and open it, then list anything you were unsure about.
