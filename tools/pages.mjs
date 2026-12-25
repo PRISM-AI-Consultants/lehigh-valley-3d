@@ -50,6 +50,6 @@ for(const[d,h]of[['',map],['build/',build],['contribute/',contribute]])for(const
 {const lost=PAGES.filter(([a])=>!used.has(a));if(lost.length)throw new Error('Spanish text with no English match:\n'+lost.map(l=>l[0]).join('\n'))}
 fs.writeFileSync('site/config.js',`window.LV_SITE=${JSON.stringify(SITE)};window.LV_REPO=${JSON.stringify(REPO)};\n`);
 fs.writeFileSync('site/icon.svg','<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="4" fill="#123f46"/><path d="M3 23 11 12l5 6 5-9 8 14z" fill="#f6f3ea"/><path d="M13 23h7v-6h-7z" fill="#e0662f"/></svg>');
-fs.writeFileSync('site/robots.txt',`User-agent: *\nAllow: /\nDisallow: /tiles/\n`);
+fs.writeFileSync('site/robots.txt',`User-agent: *\nAllow: /\nDisallow: /tiles/\nDisallow: /photo/\nDisallow: /trees/\n`);
 const lic=f=>fs.readFileSync(f,'utf8');
 fs.writeFileSync('site/third-party.txt','three.js\n\n'+lic('node_modules/three/LICENSE')+'\n\nPlus Jakarta Sans\n\n'+lic('site/fonts/OFL.txt'));

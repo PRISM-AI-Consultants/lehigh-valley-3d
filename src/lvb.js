@@ -3,6 +3,9 @@
 const LOCAL=/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname),REMOTE=window.LV_SITE?window.LV_SITE+'/tiles/':'';
 const TY={i2:Int16Array,u2:Uint16Array,u1:Uint8Array,i1:Int8Array,f4:Float32Array,u4:Uint32Array};
 export const BASE='/tiles/';
+// The full-detail ground photos (about 700 MB) work the same way.
+const side=d=>async f=>{let r=await fetch(d+f);if(!r.ok&&LOCAL&&window.LV_SITE)r=await fetch(window.LV_SITE+d+f);if(!r.ok)throw new Error(d+f+' '+r.status);return r};
+export const photo=side('/photo/'),trees=side('/trees/');
 // Undo the lossless packing: bytes grouped by place value, each value stored as the change from the previous vertex.
 function unpack(s,T,n,st){const w=T.BYTES_PER_ELEMENT,u=new(w===4?Uint32Array:w===2?Uint16Array:Uint8Array)(n);
  if(w===4)for(let i=0,a=n,b=2*n,c=3*n;i<n;i++)u[i]=s[i]|s[a+i]<<8|s[b+i]<<16|s[c+i]<<24;else if(w===2)for(let i=0;i<n;i++)u[i]=s[i]|s[n+i]<<8;else u.set(s);

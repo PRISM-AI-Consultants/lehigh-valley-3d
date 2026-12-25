@@ -65,5 +65,8 @@ for ref,g in zip(W.ref,W.geometry):
 rows+=[[n,near(p.x,p.y),round(p.x),round(p.y),3,'r'] for n,(d,p) in best.items()]
 # the ballpark is mapped as an unnamed field; its named lawn and play area identify it
 if not any(r[0]=='Coca-Cola Park' for r in rows): rows.append(['Coca-Cola Park',near(461716,4497319),461716,4497319,3,'p'])
+# names people here use that the map data files under something else (Cedar Creek Parkway, and the pool inside it)
+for n,x,y in [('Cedar Beach Park',456600,4493650),('Cedar Beach Pool',456694,4493795)]:
+    if not any(r[0]==n for r in rows): rows.append([n,near(x,y),x,y,3,'p'])
 rows.sort(key=lambda r:(r[4],r[0])); open(f'{out}/places.json','w').write(json.dumps(rows,ensure_ascii=False,separators=(',',':'))); print(len(rows),'places',{k:sum(r[4]==k for r in rows) for k in range(5)})
 from collections import Counter; print(Counter(r[5] for r in rows if r[4]==3)); print([r for r in rows if r[0]=='Hamilton Street'][:3])

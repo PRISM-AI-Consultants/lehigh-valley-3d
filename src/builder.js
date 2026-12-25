@@ -32,7 +32,9 @@ export function initBuilder(o){
  let paint=0,turn=0;
  const local=p=>[p.x-(draft.at[0]-E0),p.z-(N0-draft.at[1])];
  function spot(h){if(!h)return null;const p=h.point.clone();let dy=0;const g=groundAt(p.x,p.z)??p.y;const n=h.face.normal.clone().transformDirection(h.object.matrixWorld);if(h.object.userData.b||h.object.userData.info){if(n.y>.6)dy=Math.max(0,p.y-g);else p.addScaledVector(n.setY(0).normalize(),1.5)}return{p,dy:dy>1?dy:0}}
- function put(s,wide=false){if(draft.items.length>=MAX_ITEMS){say(t('That\'s all {0} pieces. Remove one to add another.',MAX_ITEMS));return}
+ // downtown's parked cars and walls load late on a slow connection, so an idea waits for them before it picks its ground
+ function put(s,wide=false,waited=false){const k=tool,w=IDEAS[k]&&!waited&&o.settle(s.p.x,s.p.z);if(w){say('Loading downtown');w.then(()=>{if(on&&tool===k)put(s,wide,true)});return}
+  if(draft.items.length>=MAX_ITEMS){say(t('That\'s all {0} pieces. Remove one to add another.',MAX_ITEMS));return}
   if(!draft.at||!draft.items.length)draft.at=[Math.round(s.p.x+E0),Math.round(N0-s.p.z)];const[x,z]=local(s.p);if(Math.hypot(x,z)>REACH){say('That spot is more than a block away. Build closer to your first piece.');return}
   if(IDEAS[tool]){const I=IDEAS[tool][2];if(draft.items.length+I.length>MAX_ITEMS){say(t('There isn\'t room for all of that. Remove a few pieces first.'));return}const a=turn*Math.PI/180,c=Math.cos(a),n=Math.sin(a),L=I.map(([id,dx,dz,,k])=>{const P=PIECES[id],b=geometry(id,P[5],0,P[2]==='floors').boundingBox,m=P[2]==='floors'?1:k;return[dx*c-dz*n,dx*n+dz*c,id==='tree'?1.2:Math.max(.5,Math.min(b.max.x-b.min.x,b.max.z-b.min.z)/2*m)]});
    const ok=tool==='fair'?undefined:(x,z)=>!o.names.onRoad(x,z),

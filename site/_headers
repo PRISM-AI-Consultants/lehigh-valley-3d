@@ -9,10 +9,17 @@
   ! Cache-Control
   Access-Control-Allow-Origin: *
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/photo/*
+  ! Cache-Control
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
 /app.js
   ! Cache-Control
   Cache-Control: public, max-age=0, must-revalidate
 /places.json
+  ! Cache-Control
+  Cache-Control: public, max-age=0, must-revalidate
+/trees/*
   ! Cache-Control
   Cache-Control: public, max-age=0, must-revalidate
 /streets/*

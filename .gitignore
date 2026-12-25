@@ -6,3 +6,5 @@ __pycache__/
 .DS_Store
 site/tiles/*.lvb
 site/app.js*
+site/photo/
+site/trees/

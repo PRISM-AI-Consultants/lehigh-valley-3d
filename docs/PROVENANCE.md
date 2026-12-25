@@ -18,6 +18,8 @@ Four parts are kept separate so each can carry its own terms: renderer code, sou
 | Files | Built from | Terms that follow the data |
 |---|---|---|
 | `site/tiles/T_*` | DEM, NAIP, OSM masks | Attribution, and ODbL for the OSM part |
+| `site/trees/*` | 1.77 million tree positions and heights from 2019 USGS 3DEP lidar, kept clear of OpenStreetMap roads and buildings, made by `tools/make_trees.py` | ODbL, credit OpenStreetMap and USGS |
+| `site/photo/*` | NAIP at its full 0.6 m detail, made by `tools/make_photo.py` | Public domain, credit USDA |
 | `site/tiles/B_*` | OSM and Overture footprints, USGS heights | ODbL |
 | `site/tiles/BR.lvb` | OSM centrelines, 2019 lidar decks, 2024 lidar for the Eighth Street Bridge | ODbL |
 | `site/tiles/TR*.lvb` | USGS lidar, filtered with OSM footprints | Attribution; ODbL may apply to the filtering |

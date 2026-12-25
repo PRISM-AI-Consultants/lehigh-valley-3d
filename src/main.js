@@ -7,6 +7,8 @@ import {terrainMaterial,terrainDepth,buildingMaterial,bridgeMaterial,treeMateria
 import {CAMERAS} from './cameras.js';
 import {initNames} from './names.js';
 import {initGround} from './ground.js';
+import {initGroves} from './groves.js';
+import {initPhoto} from './photo.js';
 import {initWalls} from './walls.js';
 import {t as T,HOME} from './i18n.js';
 const M=window.LV_MANIFEST,$=s=>document.querySelector(s),q=new URLSearchParams(location.search);
@@ -94,7 +96,9 @@ function lod(){frameNo++;sortTrees();cp.copy(cam.position);need=0;const R1=state
 const ray=new THREE.Raycaster();
 function groundAt(x,z){if(hero?.h){const v=hero.h(x,z);if(v!=null)return v}const[E,N]=toUtm(x,z);for(const l of[2,1,0]){const s=SZ[l],bx=l<2?424000:424000,by=4472000,X=bx+Math.floor((E-bx)/s)*s,Y=by+Math.floor((N-by)/s)*s,t=tiles.get('T_'+tid(l,X,Y));if(t?.v)return t.v.userData.h(x,z)}return null}
 // ---- bridges, one light mesh for both counties
-async function loadBridges(){if(!M.bridges)return;const d=await load('BR'),g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(d.a.p,3));g.setAttribute('col',new THREE.BufferAttribute(d.a.c,4));g.setIndex(new THREE.BufferAttribute(d.a.i,1));g.computeVertexNormals();const m=new THREE.Mesh(g,bridgeMaterial());m.castShadow=m.receiveShadow=true;m.name='bridges';scene.add(m);state.dirty=true}
+async function loadBridges(){if(!M.bridges)return;const d=await load('BR'),g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(d.a.p,3));g.setAttribute('col',new THREE.BufferAttribute(d.a.c,4));g.setIndex(new THREE.BufferAttribute(d.a.i,1));g.computeVertexNormals();const m=new THREE.Mesh(g,bridgeMaterial());m.castShadow=m.receiveShadow=true;m.name='bridges';scene.add(m);decks=[d.a.p,d.a.i];state.dirty=true}
+// bridge decks overhead near a spot: returns a test for "is there a deck above this point"
+let decks=null;function under(x,z,R=130){if(!decks)return()=>false;const[p,I]=decks,g=(groundAt(x,z)??100)+2.5,L=[];for(let i=0;i<I.length;i+=3){const a=I[i]*3,b=I[i+1]*3,c=I[i+2]*3;if(Math.abs(p[a]-x)>R||Math.abs(p[a+2]-z)>R||Math.min(p[a+1],p[b+1],p[c+1])<g)continue;L.push([Math.min(p[a],p[b],p[c])-3,Math.max(p[a],p[b],p[c])+3,Math.min(p[a+2],p[b+2],p[c+2])-3,Math.max(p[a+2],p[b+2],p[c+2])+3])}return(X,Z)=>L.some(q=>X>q[0]&&X<q[1]&&Z>q[2]&&Z<q[3])}
 function crownGeo(det){const c=new THREE.IcosahedronGeometry(1,det),p=c.attributes.position,V=new THREE.Vector3(),k=v=>1+.17*Math.sin(v.x*5.1+v.y*3.3)*Math.cos(v.z*4.7-v.y*2.1)+.09*Math.sin(v.x*11+v.z*9.)+(det>2?.10*Math.sin(v.x*17+v.y*13)*Math.sin(v.z*19-v.y*7)+.06*Math.sin(v.y*29+v.x*23)*Math.cos(v.z*27):0);
  for(let i=0;i<p.count;i++){V.fromBufferAttribute(p,i);const m=k(V);p.setXYZ(i,V.x*m,.6+V.y*Math.min(m,1.)*.4,V.z*m)}
  const tr=new THREE.CylinderGeometry(.03,.07,.8,6,1,true).toNonIndexed();tr.translate(0,.3,0);const g=new THREE.BufferGeometry(),P=new Float32Array(p.array.length+tr.attributes.position.array.length);P.set(p.array);P.set(tr.attributes.position.array,p.array.length);g.setAttribute('position',new THREE.BufferAttribute(P,3));g.computeVertexNormals();
@@ -102,9 +106,11 @@ function crownGeo(det){const c=new THREE.IcosahedronGeometry(1,det),p=c.attribut
 // Crowns within 520 m of the camera use the fine shape, the rest a light one. One set of trees per city; far sets are hidden.
 let trees=null;const NEAR=520,CAP=5000,FAR=9000;
 async function loadTrees(){if(!M.trees?.length)return;const mat=treeMaterial(),mk=(g,c)=>{const m=new THREE.InstancedMesh(g,mat,c);m.castShadow=m.receiveShadow=true;m.name='trees';scene.add(m);return m},lg=crownGeo(1);
- const o=new THREE.Matrix4(),r=new THREE.Quaternion(),up=new THREE.Vector3(0,1,0),p=new THREE.Vector3(),k=new THREE.Vector3();trees={sets:[],hi:mk(crownGeo(6),CAP),at:null};trees.hi.frustumCulled=false;trees.hi.count=0;
- for(const name of M.trees){const d=await load(name),T=d.a.t,n=T.length/5,A=new Float32Array(n*16);for(let i=0;i<n;i++){const x=T[i*5],z=T[i*5+2];r.setFromAxisAngle(up,(x*1.7+z)%6.28);o.compose(p.set(x,T[i*5+1],z),r,k.set(T[i*5+4],T[i*5+3],T[i*5+4]));o.toArray(A,i*16)}
-  const c=new THREE.Vector3(d.meta.cx,120,d.meta.cz),R=d.meta.r*1.5,lo=mk(lg,n);lo.instanceMatrix.array.set(A);lo.instanceMatrix.needsUpdate=true;lo.boundingSphere=new THREE.Sphere(c.clone(),R+200);trees.sets.push({T,n,A,lo,c,R,mixed:false});sortTrees(true)}trees.ready=true}
+ const o=new THREE.Matrix4(),r_=new THREE.Quaternion(),up=new THREE.Vector3(0,1,0),p=new THREE.Vector3(),k=new THREE.Vector3();trees={sets:[],hi:mk(crownGeo(6),CAP),at:null};trees.hi.frustumCulled=false;trees.hi.count=0;
+ const add=(T,x,z,r,geo)=>{const n=T.length/5,A=new Float32Array(n*16);for(let i=0;i<n;i++){const x=T[i*5],z=T[i*5+2];r_.setFromAxisAngle(up,(x*1.7+z)%6.28);o.compose(p.set(x,T[i*5+1],z),r_,k.set(T[i*5+4],T[i*5+3],T[i*5+4]));o.toArray(A,i*16)}
+  const c=new THREE.Vector3(x,120,z),R=r*1.5,lo=mk(geo,n);lo.instanceMatrix.array.set(A);lo.instanceMatrix.needsUpdate=true;lo.visible=state.trees;let y=0;for(let i=0;i<n;i++)y+=T[i*5+1]/n;lo.boundingSphere=new THREE.Sphere(new THREE.Vector3(x,r<600?y:120,z),r<600?R+120:R+200);const s={T,n,A,lo,c,R,mixed:false};trees.sets.push(s);return s};
+ const small=crownGeo(0);trees.groves=initGroves({THREE,cam,ctl,groundAt,state,LOW,E0,N0,flying:()=>!!fl,sets:trees.sets,changed:()=>sortTrees(true),make:(T,x,z,r)=>add(T,x,z,r,small)});
+ for(const name of M.trees){const d=await load(name);add(d.a.t,d.meta.cx,d.meta.cz,d.meta.r,lg);sortTrees(true)}trees.ready=true}
 function sortTrees(force){const t=trees;if(!t||(!force&&t.at&&t.at.distanceTo(cam.position)<60))return;const c=cam.position;t.at=c.clone();let a=0;
  for(const s of t.sets){const D=c.distanceTo(s.c);s.lo.visible=D<s.R+FAR;const close=D<s.R+NEAR;if(!close&&!s.mixed)continue;let b=0;
   for(let i=0;i<s.n;i++){const q=close&&a<CAP&&Math.hypot(s.T[i*5]-c.x,s.T[i*5+1]-c.y,s.T[i*5+2]-c.z)<NEAR,m=q?t.hi:s.lo,j=q?a++:b++;m.instanceMatrix.array.set(s.A.subarray(i*16,i*16+16),j*16)}s.lo.count=b;s.mixed=close;s.lo.instanceMatrix.needsUpdate=true}
@@ -150,7 +156,7 @@ function renderOnce(first){
 const lastP=new THREE.Vector3(),lastQ=new THREE.Quaternion();let still=0,fps=0,lt=0;
 function loop(t){requestAnimationFrame(loop);if(window.LVpause)return;step(t)}
 let slow=0;function step(t){if(!q.has('dpr')&&!document.hidden&&lt&&n===0&&!need&&t-lt<400){slow=t-lt>60?slow+1:Math.max(slow-1,0);if(slow>40&&renderer.getPixelRatio()>.8){slow=0;renderer.setPixelRatio(Math.max(.8,renderer.getPixelRatio()*.75));size(innerWidth,innerHeight)}}fps=fps*.95+.05*1000/Math.max(t-lt,1);lt=t;land();fly(t);if(walk.on)walkStep(t);else ctl.update();const g=groundAt(cam.position.x,cam.position.z);if(g!=null&&!state.free&&!walk.on&&cam.position.y<g+1.5)cam.position.y=g+1.5;
- const moved=!lastP.equals(cam.position)||Math.abs(lastQ.dot(cam.quaternion))<1-1e-12;lastP.copy(cam.position);lastQ.copy(cam.quaternion);if(moved||need||t-clock>400){lod();if(!heroP){const d=heroNear();if(d<1300||(!LOW&&!need&&d<4000))wantHero()}builder?.tick();ground();clock=t}
+ const moved=!lastP.equals(cam.position)||Math.abs(lastQ.dot(cam.quaternion))<1-1e-12;lastP.copy(cam.position);lastQ.copy(cam.quaternion);if(moved||need||t-clock>400){lod();if(!heroP){const d=heroNear();if(d<1300||(!LOW&&!need&&d<4000))wantHero()}builder?.tick();ground();photo();trees?.groves?.();clock=t}
  names.draw();if(moved||state.dirty){state.dirty=false;still=0;n=0;renderer.info.reset();renderOnce(true);hud()}else if(++still>8&&n<sampTarget&&!need){renderOnce(false);n++;if(n%8==0||n==sampTarget)hud()}}
 // ---- cameras
 let fl=null;const ease=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
@@ -177,9 +183,11 @@ function startWalk(x,z,yaw,pitch,town){
 const keepBack=()=>{walk.back={p:cam.position.clone(),t:ctl.target.clone(),f:cam.fov,r:state.shadowR};if(cam.position.y-(groundAt(cam.position.x,cam.position.z)??0)<4)walk.back=null};
 function walkOn(){if(!hero?.ready||!PATH.length)return;fl=null;keepBack();const[x,z]=pathAt(0),[X,Z]=pathAt(9);startWalk(x,z,Math.atan2(X-x,-(Z-z)),.06,true)}
 // Walk anywhere: fly down, wait for the street to load, then step onto open ground near the spot.
-let trip=0;async function walkAt(x,z,look,on,after){if(walk.on)walkOff(false);const id=++trip;await names.ensure(x,z);if(id!==trip)return;const lane=on?names.along(on,x,z):names.nearest(x,z,9);if(on&&lane){x=lane.x;z=lane.z}const g=groundAt(x,z)??100;keepBack();const back=walk.back,v=cam.position.clone().sub(ctl.target).setY(0);if(v.lengthSq()<1)v.set(0,0,1);v.normalize().multiplyScalar(look?26:40);
+let trip=0;async function walkAt(x,z,look,on,after){if(walk.on)walkOff(false);const id=++trip;await names.ensure(x,z);if(id!==trip)return;const lane=on?names.along(on,x,z):names.nearest(x,z,9);if(on&&lane){x=lane.x;z=lane.z;
+  // where the street runs over a bridge, start further along it, on the ground
+  const deck=under(x,z,700);if(deck(x,z))out:for(let r=50;r<=600;r+=50)for(let k=0;k<16;k++){const q=names.along(on,x+Math.cos(k*.3927)*r,z+Math.sin(k*.3927)*r);if(q&&Math.hypot(q.x-x,q.z-z)<700&&!deck(q.x,q.z)){x=q.x;z=q.z;break out}}}const g=groundAt(x,z)??100;keepBack();const back=walk.back,v=cam.position.clone().sub(ctl.target).setY(0);if(v.lengthSq()<1)v.set(0,0,1);v.normalize().multiplyScalar(look?26:40);
  $('#toast').textContent=T('Walking down to the street');$('#toast').hidden=false;
- goto({pos:[x+v.x+E0,N0-z-v.z,g+22],target:[x+E0,N0-z,g+2],fov:52,done(){const t0=performance.now();(function wait(){if(id!==trip)return;if(fl)return;if(need&&performance.now()-t0<9000)return setTimeout(wait,150);$('#toast').hidden=true;const[a,b]=look&&walls.stand(...look,x,z)||walls.free(x,z);walk.back=back;const yaw=look?Math.atan2(look[0]-a,-(look[1]-b)):walls.view(a,b,names.nearest(a,b,14)?.yaw);startWalk(a,b,yaw,look?.03:.04,false);walk.after=after})()}},1500)}
+ goto({pos:[x+v.x+E0,N0-z-v.z,g+22],target:[x+E0,N0-z,g+2],fov:52,done(){const t0=performance.now();(function wait(){if(id!==trip)return;if(fl)return;if(need&&performance.now()-t0<9000)return setTimeout(wait,150);$('#toast').hidden=true;const[a,b]=look&&walls.stand(...look,x,z)||walls.free(x,z,under(x,z));walk.back=back;const yaw=look?Math.atan2(look[0]-a,-(look[1]-b)):walls.view(a,b,names.nearest(a,b,14)?.yaw);startWalk(a,b,yaw,look?.03:.04,false);walk.after=after})()}},1500)}
 function walkOff(fly_=true){if(!walk.on)return;walk.on=false;walk.to=null;guide(false);walk.keys.clear();ctl.enabled=true;$('#walk').hidden=true;document.body.classList.remove('walking');const h=cam.position,b=walk.back;state.shadowR=b?.r;if(!fly_)return;
  const d=new THREE.Vector3(Math.sin(walk.yaw),0,-Math.cos(walk.yaw));fl={a:cam.position.clone(),b:b?b.p:h.clone().addScaledVector(d,-150).setY(h.y+120),c:ctl.target.clone(),d:b?b.t:h.clone().addScaledVector(d,20),f0:cam.fov,f1:b?b.f:40,t0:performance.now(),ms:1800,done:walk.after};walk.after=null;$('#walkhere').focus()}
 function guide(v){walk.guide=v;$('#wguide').textContent=T(v?'Pause':'Guided walk');$('#wguide').setAttribute('aria-pressed',v)}
@@ -251,7 +259,7 @@ if(M.season){U.leaf.value.fromArray(M.season.leaf);image('season.webp').then(w=>
 image('county.webp').then(w=>{const t=new THREE.Texture(w);t.flipY=false;t.needsUpdate=true;U.county.value=t;state.dirty=true}).catch(()=>{});
 goto(CAMERAS.find(c=>c.id===q.get('cam'))||CAMERAS.find(c=>c.id==='evening'),0);loadTrees().catch(e=>console.warn('trees',e));setTimeout(function later(){if(need)return setTimeout(later,400);loadBridges().catch(e=>console.warn('bridges',e))},1200);
 const names=initNames({THREE,cam,ctl,groundAt,walk,E0,N0,LOW});
-const ground=initGround({THREE,names,cam,groundAt,state,U,LOW});
-const builder=initBuilder({clearLine,flying:()=>!!fl,walls,names,walkAt,flyTo,THREE,scene,cam,ctl,state,renderer,groundAt,hitAt,buildingAt,setCleared,goto,setSun,toScene,toUtm,E0,N0,LOW,walk,walkOff,wantHero,isReady:()=>!need,render:k=>{renderOnce(true);for(let i=0;i<k;i++){n=i;renderOnce(false)}n=k}});
+const ground=initGround({THREE,names,cam,groundAt,state,U,LOW});const photo=initPhoto({THREE,cam,ctl,walk,groundAt,state,U,LOW,E0,N0,flying:()=>!!fl});
+const builder=initBuilder({clearLine,flying:()=>!!fl,walls,names,walkAt,flyTo,THREE,scene,cam,ctl,state,renderer,groundAt,hitAt,buildingAt,setCleared,goto,setSun,toScene,toUtm,E0,N0,LOW,walk,walkOff,wantHero,settle:(x,z)=>!M.hero||q.get('hero')==='0'||hero?.ready||(LOW&&!heroP)||(([a,b,c,d])=>x<a-330||x>c+330||z<b-330||z>d+330)(M.hero.rect)?null:Promise.race([wantHero(),new Promise(r=>setTimeout(r,30000))]),isReady:()=>!need,render:k=>{renderOnce(true);for(let i=0;i<k;i++){n=i;renderOnce(false)}n=k}});
 fromSpot();requestAnimationFrame(loop);
-window.LV={builder,hitAt,cars,names,walls,walkAt,day,flyTo,showSpot,get flying(){return !!fl},LOW,wantHero,walk,walkOn,walkOff,PATH,PL,pathAt,isOpen:(x,z)=>!!open(x,z),THREE,scene,cam,ctl,state,renderer,goto,CAMERAS,tiles,utmToLL,llToUtm,toUtm,toScene,setSun,size,style,U,groundAt,pick,get n(){return n},get need(){return need},get trees(){return trees},get hero(){return hero},get W(){return W},set spp(v){sampTarget=v},get spp(){return sampTarget},render(k){for(let i=0;i<k&&n<sampTarget;i++){renderOnce(false);n++}hud();return n}};
+window.LV={builder,photo,under,hitAt,cars,names,walls,walkAt,day,flyTo,showSpot,get flying(){return !!fl},LOW,wantHero,walk,walkOn,walkOff,PATH,PL,pathAt,isOpen:(x,z)=>!!open(x,z),THREE,scene,cam,ctl,state,renderer,goto,CAMERAS,tiles,utmToLL,llToUtm,toUtm,toScene,setSun,size,style,U,groundAt,pick,get n(){return n},get need(){return need},get trees(){return trees},get hero(){return hero},get W(){return W},set spp(v){sampTarget=v},get spp(){return sampTarget},render(k){for(let i=0;i<k&&n<sampTarget;i++){renderOnce(false);n++}hud();return n}};
