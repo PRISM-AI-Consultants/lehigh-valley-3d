@@ -15,6 +15,9 @@
 /places.json
   ! Cache-Control
   Cache-Control: public, max-age=0, must-revalidate
+/streets/*
+  ! Cache-Control
+  Cache-Control: public, max-age=0, must-revalidate
 /blocks.json
   ! Cache-Control
   Cache-Control: public, max-age=0, must-revalidate

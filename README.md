@@ -1,6 +1,6 @@
 # Lehigh Valley in 3D
 
-Lehigh and Northampton counties, Pennsylvania, at true scale in your browser. Fly over 346,515 buildings, walk Hamilton Street in Allentown, and build your own block.
+Lehigh and Northampton counties, Pennsylvania, at true scale in your browser. Fly over 346,515 buildings, walk any street, see it at night, and build your own block. In English and [Spanish](https://valley.prismaiconsultants.com/es/).
 
 **Open it: https://valley.prismaiconsultants.com**
 
@@ -12,6 +12,7 @@ It works on phones and computers. No account.
 |---|---|
 | Know a neighborhood | [Report a fix](../../issues/new?template=fix.yml) |
 | Have an idea for a block | Build it on the map, then [send it in](../../issues/new?template=block.yml) |
+| Speak Spanish | Read [the Spanish map](https://valley.prismaiconsultants.com/es/) and [tell us what sounds wrong](../../issues/new?template=fix.yml) |
 | Make 3D models | Model a landmark. See [CONTRIBUTING.md](CONTRIBUTING.md) |
 | Write code | Read on |
 
@@ -31,6 +32,8 @@ Open http://localhost:4180. The map data isn't in this repository. It streams fr
 | `src/main.js` | The map: loading, light, cameras, walking |
 | `src/builder.js` | Build your block |
 | `src/pieces.js`, `src/blockformat.js` | The pieces people can place, and the rules every block must pass |
+| `src/names.js`, `src/walls.js` | Names on the map, and the walls that stop walkers |
+| `src/es.js`, `tools/es_pages.mjs` | Spanish wording |
 | `blocks/` | Blocks on the public map, one small file each |
 | `landmarks/` | Modelled landmarks with their sources |
 | `pipeline/` | How the map was made from public data |
@@ -41,8 +44,11 @@ Open http://localhost:4180. The map data isn't in this repository. It streams fr
 
 1. Add a line to `PIECES` in `src/blockformat.js`.
 2. Draw it in `src/pieces.js` from boxes, cylinders and other simple shapes. One unit is one metre.
-3. Add a 192 pixel picture at `site/pieces/your-id.webp`.
-4. Run `npm test`.
+3. Start the map with `npm start`. In a second window, run `node tools/make_icons.mjs http://localhost:4180 your-id` to draw its picture.
+4. Add its Spanish name to `src/es.js`.
+5. Run `npm test`.
+
+Starter ideas, like the pocket park, are lists of pieces in `IDEAS` in the same file.
 
 ## Coordinates
 
